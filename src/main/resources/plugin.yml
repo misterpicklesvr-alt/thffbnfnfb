@@ -1,14 +1,14 @@
-name: CustomAbilities
-version: 1.0.0
-main: com.example.customabilities.CustomAbilities
+name: CustomPowers
+version: '${project.version}'
+main: com.example.custompowers.CustomPowers
 api-version: '1.21'
-author: You
-description: Random abilities with a rolling join animation.
+description: 10 custom powers with 2 abilities each (F and Sneak+F).
 commands:
-  abilities:
-    description: View or manage your ability.
-    usage: /abilities [reroll]
+  power:
+    description: View or set your power
+    usage: /power <list|info|set|clear>
+    aliases: [powers]
 permissions:
-  customabilities.admin:
-    description: Allows rerolling a player's ability.
+  custompowers.admin:
+    description: Allows setting and clearing powers
     default: op

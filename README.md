@@ -1,62 +1,34 @@
-# CustomAbilities (Paper 1.21.11)
+# CustomPowers (Paper 1.21.11)
 
-A Paper plugin that gives each player one random power, with a rolling reveal animation the first time they join.
+10 custom powers, 2 abilities each:
 
-## Controls
+- **F (offhand key)** = damage ability
+- **Sneak + F** = movement / healing ability
 
-- **F (swap hands):** Ability 1 — offensive/damage ability.
-- **Sneak + F:** Ability 2 — movement or healing ability.
-- `/abilities`: Show your power and its controls.
-- `/abilities reroll`: Roll a new power (OP by default).
+Damage and healing numbers are in hearts (1 heart = 2 HP). Edit them in `Powers.java`.
 
-The plugin cancels the normal hand-swap action while a player has a power, because F is used as the ability key.
+## Commands
+- `/power list` – show all powers and cooldowns
+- `/power info` – show your power
+- `/power set <power> [player]` – admin only (`custompowers.admin`, OP by default)
+- `/power clear [player]` – admin only
 
-## The 10 powers
+Power ids: pyromancer, stormcaller, frostbinder, verdant, shadow, gale, terra, aqua, vampire, lightbringer
 
-| Power | Passive | F — damage | Sneak + F — movement/healing |
-|---|---|---|---|
-| Ember | Fire Resistance | Flame Burst | Blazing Dash |
-| Frost | Slow Falling | Glacial Nova | Frost Mend |
-| Storm | Speed | Thunderclap | Wind Surge |
-| Earth | Resistance | Seismic Slam | Stonebound Leap |
-| Shadow | Night Vision | Umbral Burst | Shadowstep |
-| Ocean | Water Breathing | Tidal Wave | Restorative Current |
-| Nature | Regeneration | Thorn Ring | Nature's Grace |
-| Void | Jump Boost | Void Pulse | Rift Step |
-| Light | Absorption | Solar Flare | Radiant Renewal |
-| Arcane | Haste | Arcane Bolt | Arcane Shift |
+## Build a .jar on GitHub
+1. Create a new GitHub repo and push this folder to it (keep the `.github` folder).
+2. Open the **Actions** tab. The *Build* workflow runs on every push.
+3. Open the finished run and download the **CustomPowers** artifact (a zip containing the .jar).
+4. Optional: push a tag like `v1.0.0` and the workflow attaches the .jar to a GitHub Release.
 
-Each power has separate cooldowns. Cooldowns are shown in the action bar. Powers are saved by UUID in `plugins/CustomAbilities/config.yml`.
+## Install
+Drop `CustomPowers-1.0.0.jar` into your server's `plugins/` folder (Paper or a Paper fork, 1.21.11, Java 21).
 
-## Build the JAR locally
-
-Requirements: **JDK 21** and **Maven**.
-
-```bash
-mvn clean package
-```
-
-The plugin JAR will be at:
-
-```text
-target/CustomAbilities.jar
-```
-
-Copy that JAR into your Paper server's `plugins` folder, then restart the server.
-
-## Build the JAR on GitHub
-
-1. Create a new GitHub repository.
-2. Upload the contents of this project (keep the `.github/workflows/build.yml` file).
-3. Push the files to the `main` branch.
-4. Open the repository's **Actions** tab. The workflow automatically compiles the plugin.
-5. Open the successful **Build CustomAbilities** run and download the `CustomAbilities` artifact. It contains `CustomAbilities.jar`.
-
-You can also run it manually from **Actions → Build CustomAbilities → Run workflow**.
+## Local build
+`mvn clean package` (needs JDK 21), jar ends up in `target/`.
 
 ## Notes
-
-- Target server: Paper 1.21.11; Java 21.
-- This is a source project ZIP, not a precompiled JAR. GitHub Actions or `mvn clean package` builds the JAR.
-- Abilities use Bukkit/Paper API only; no extra runtime dependencies are required.
-- The F key is implemented with `PlayerSwapHandItemsEvent`, which is the server event fired by the Minecraft swap-hands key.
+- "Allies" for Bloom and Dawn Heal are any other nearby players (no team check).
+- Movement distances for velocity-based abilities (dashes, leaps) are approximate. Tune the multipliers in `Powers.java`.
+- Abilities that fail (no target, blocked teleport) don't use up their cooldown.
+- Spigot is not supported (uses Paper's action bar API).
